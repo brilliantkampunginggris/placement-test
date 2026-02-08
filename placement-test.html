@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Test - Brilliant English Course</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-right: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .result-card h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .result-card p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .level-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .level-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .level-card ul {
+            list-style-position: inside;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c33;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3c3;
+        }
+
+        .timer {
+            text-align: center;
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .odoo-config {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .odoo-config h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Brilliant English Course</h1>
+            <p>Kampung Inggris - Placement Test</p>
+        </div>
+
+        <div class="content">
+            <!-- Section 1: Form Data Peserta -->
+            <div class="section active" id="section-registration">
+                <h2 style="margin-bottom: 20px; color: #333;">📋 Data Peserta</h2>
+                <p style="margin-bottom: 25px; color: #666;">Silakan isi data diri Anda sebelum memulai placement test.</p>
+
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap *</label>
+                        <input type="text" id="name" name="name" required placeholder="Masukkan nama lengkap Anda">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor HP/WhatsApp *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="08123456789">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Usia</label>
+                        <input type="number" id="age" name="age" min="10" max="100" placeholder="Masukkan usia Anda">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Pendidikan Terakhir</label>
+                        <select id="education" name="education">
+                            <option value="">Pilih pendidikan terakhir</option>
+                            <option value="SD">SD</option>
+                            <option value="SMP">SMP</option>
+                            <option value="SMA">SMA/SMK</option>
+                            <option value="D3">Diploma (D3)</option>
+                            <option value="S1">Sarjana (S1)</option>
+                            <option value="S2">Magister (S2)</option>
+                            <option value="S3">Doktor (S3)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn">Mulai Test →</button>
+                </form>
+            </div>
+
+            <!-- Section 2: Soal Test -->
+            <div class="section" id="section-test">
+                <div class="timer" id="timer">⏱️ Waktu: 30:00</div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div id="questions-container"></div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" id="btn-prev" style="display: none;">← Sebelumnya</button>
+                    <button class="btn" id="btn-next">Selanjutnya →</button>
+                    <button class="btn" id="btn-submit" style="display: none;">Selesai Test ✓</button>
+                </div>
+            </div>
+
+            <!-- Section 3: Hasil Test -->
+            <div class="section" id="section-result">
+                <div class="result-card">
+                    <h2 id="score-display">0/30</h2>
+                    <p>Score Anda</p>
+                </div>
+
+                <div class="level-card">
+                    <h3 id="level-title">Level Recommendation</h3>
+                    <p id="level-description"></p>
+                    <ul id="level-details"></ul>
+                </div>
+
+                <div id="odoo-status"></div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn" onclick="location.reload()">Test Ulang</button>
+                </div>
+            </div>
+
+            <!-- Section 4: Konfigurasi Odoo (Opsional) -->
+            <div class="odoo-config" id="odoo-config" style="display: none;">
+                <h3>⚙️ Konfigurasi Odoo CRM</h3>
+                <div class="form-group">
+                    <label for="odoo-url">Odoo URL</label>
+                    <input type="text" id="odoo-url" placeholder="https://your-odoo-instance.com">
+                </div>
+                <div class="form-group">
+                    <label for="odoo-db">Database Name</label>
+                    <input type="text" id="odoo-db" placeholder="your_database">
+                </div>
+                <div class="form-group">
+                    <label for="odoo-username">Username</label>
+                    <input type="text" id="odoo-username" placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label for="odoo-password">Password/API Key</label>
+                    <input type="password" id="odoo-password" placeholder="API Key">
+                </div>
+                <button class="btn" onclick="saveOdooConfig()">Simpan Konfigurasi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Soal Placement Test
+        const questions = [
+            // Grammar Questions (10 soal)
+            {
+                id: 1,
+                category: "Grammar",
+                question: "She _____ to the market every Sunday.",
+                options: ["go", "goes", "going", "gone"],
+                correct: 1
+            },
+            {
+                id: 2,
+                category: "Grammar",
+                question: "They _____ playing football when it started to rain.",
+                options: ["is", "are", "was", "were"],
+                correct: 3
+            },
+            {
+                id: 3,
+                category: "Grammar",
+                question: "I _____ this book for two weeks.",
+                options: ["read", "have read", "have been reading", "am reading"],
+                correct: 2
+            },
+            {
+                id: 4,
+                category: "Grammar",
+                question: "If I _____ rich, I would travel around the world.",
+                options: ["am", "was", "were", "will be"],
+                correct: 2
+            },
+            {
+                id: 5,
+                category: "Grammar",
+                question: "The letter _____ by my secretary yesterday.",
+                options: ["wrote", "was written", "is written", "has written"],
+                correct: 1
+            },
+            {
+                id: 6,
+                category: "Grammar",
+                question: "She is the _____ student in our class.",
+                options: ["smart", "smarter", "smartest", "most smart"],
+                correct: 2
+            },
+            {
+                id: 7,
+                category: "Grammar",
+                question: "We _____ to Bali next month.",
+                options: ["go", "goes", "will go", "went"],
+                correct: 2
+            },
+            {
+                id: 8,
+                category: "Grammar",
+                question: "He _____ his homework before he went to bed.",
+                options: ["finish", "finished", "had finished", "has finished"],
+                correct: 2
+            },
+            {
+                id: 9,
+                category: "Grammar",
+                question: "I wish I _____ speak English fluently.",
+                options: ["can", "could", "will", "would"],
+                correct: 1
+            },
+            {
+                id: 10,
+                category: "Grammar",
+                question: "The movie _____ we watched last night was amazing.",
+                options: ["who", "which", "where", "when"],
+                correct: 1
+            },
+
+            // Vocabulary Questions (10 soal)
+            {
+                id: 11,
+                category: "Vocabulary",
+                question: "What is the meaning of 'diligent'?",
+                options: ["Lazy", "Hardworking", "Careless", "Slow"],
+                correct: 1
+            },
+            {
+                id: 12,
+                category: "Vocabulary",
+                question: "Choose the correct synonym of 'happy':",
+                options: ["Sad", "Joyful", "Angry", "Worried"],
+                correct: 1
+            },
+            {
+                id: 13,
+                category: "Vocabulary",
+                question: "What is the opposite of 'difficult'?",
+                options: ["Hard", "Easy", "Complex", "Tough"],
+                correct: 1
+            },
+            {
+                id: 14,
+                category: "Vocabulary",
+                question: "The weather is very _____ today; I need an umbrella.",
+                options: ["sunny", "rainy", "hot", "cold"],
+                correct: 1
+            },
+            {
+                id: 15,
+                category: "Vocabulary",
+                question: "She has a very _____ personality; everyone likes her.",
+                options: ["boring", "pleasant", "rude", "angry"],
+                correct: 1
+            },
+            {
+                id: 16,
+                category: "Vocabulary",
+                question: "'Ancient' means:",
+                options: ["Modern", "New", "Very old", "Recent"],
+                correct: 2
+            },
+            {
+                id: 17,
+                category: "Vocabulary",
+                question: "What does 'accomplish' mean?",
+                options: ["To fail", "To achieve", "To try", "To give up"],
+                correct: 1
+            },
+            {
+                id: 18,
+                category: "Vocabulary",
+                question: "The movie was so _____ that I fell asleep.",
+                options: ["exciting", "interesting", "boring", "amazing"],
+                correct: 2
+            },
+            {
+                id: 19,
+                category: "Vocabulary",
+                question: "'Generous' means:",
+                options: ["Selfish", "Kind and giving", "Mean", "Greedy"],
+                correct: 1
+            },
+            {
+                id: 20,
+                category: "Vocabulary",
+                question: "What is the meaning of 'curious'?",
+                options: ["Uninterested", "Eager to know", "Bored", "Lazy"],
+                correct: 1
+            },
+
+            // Reading Comprehension (10 soal)
+            {
+                id: 21,
+                category: "Reading",
+                question: "Read the text: 'John wakes up at 6 AM every day. He exercises for 30 minutes and then takes a shower.' What time does John wake up?",
+                options: ["5 AM", "6 AM", "7 AM", "8 AM"],
+                correct: 1
+            },
+            {
+                id: 22,
+                category: "Reading",
+                question: "Based on the text above, what does John do after exercising?",
+                options: ["Sleep", "Eat breakfast", "Take a shower", "Go to work"],
+                correct: 2
+            },
+            {
+                id: 23,
+                category: "Reading",
+                question: "Read: 'Sarah loves reading books. She goes to the library twice a week.' How often does Sarah go to the library?",
+                options: ["Once a week", "Twice a week", "Three times a week", "Every day"],
+                correct: 1
+            },
+            {
+                id: 24,
+                category: "Reading",
+                question: "Read: 'The train to Jakarta leaves at 9:30 AM.' When does the train leave?",
+                options: ["9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM"],
+                correct: 1
+            },
+            {
+                id: 25,
+                category: "Reading",
+                question: "Read: 'Tom is a doctor. He works at City Hospital. He helps sick people get better.' What is Tom's job?",
+                options: ["Teacher", "Doctor", "Engineer", "Police"],
+                correct: 1
+            },
+            {
+                id: 26,
+                category: "Reading",
+                question: "Read: 'The restaurant opens at 11 AM and closes at 10 PM.' What time does it close?",
+                options: ["9 PM", "10 PM", "11 PM", "12 PM"],
+                correct: 1
+            },
+            {
+                id: 27,
+                category: "Reading",
+                question: "Read: 'Lisa bought a new laptop because her old one was broken.' Why did Lisa buy a new laptop?",
+                options: ["She wanted two laptops", "Her old one was broken", "It was on sale", "Her friend told her to"],
+                correct: 1
+            },
+            {
+                id: 28,
+                category: "Reading",
+                question: "Read: 'The meeting has been postponed to next Monday.' What happened to the meeting?",
+                options: ["It was cancelled", "It was moved to next Monday", "It happened today", "It will happen tomorrow"],
+                correct: 1
+            },
+            {
+                id: 29,
+                category: "Reading",
+                question: "Read: 'Students must wear uniforms from Monday to Thursday.' When do students NOT need to wear uniforms?",
+                options: ["Monday", "Tuesday", "Friday", "Wednesday"],
+                correct: 2
+            },
+            {
+                id: 30,
+                category: "Reading",
+                question: "Read: 'Due to heavy rain, the football match was cancelled.' What was the reason for cancellation?",
+                options: ["No players", "Heavy rain", "No field", "Too hot"],
+                correct: 1
+            }
+        ];
+
+        // State Management
+        let currentQuestion = 0;
+        let answers = new Array(questions.length).fill(null);
+        let studentData = {};
+        let timeLeft = 1800; // 30 minutes in seconds
+        let timerInterval;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Registration Form Handler
+            document.getElementById('registration-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                studentData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    age: document.getElementById('age').value,
+                    education: document.getElementById('education').value,
+                    testDate: new Date().toISOString()
+                };
+
+                showSection('section-test');
+                renderQuestion();
+                startTimer();
+            });
+
+            // Navigation Buttons
+            document.getElementById('btn-next').addEventListener('click', nextQuestion);
+            document.getElementById('btn-prev').addEventListener('click', prevQuestion);
+            document.getElementById('btn-submit').addEventListener('click', submitTest);
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('questions-container');
+            const question = questions[currentQuestion];
+            
+            let html = `
+                <div class="question-card">
+                    <div class="question-number">Question ${currentQuestion + 1} of ${questions.length} - ${question.category}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+            `;
+
+            question.options.forEach((option, index) => {
+                const isChecked = answers[currentQuestion] === index ? 'checked' : '';
+                html += `
+                    <div class="option">
+                        <input type="radio" 
+                               id="q${currentQuestion}_opt${index}" 
+                               name="q${currentQuestion}" 
+                               value="${index}"
+                               ${isChecked}
+                               onchange="saveAnswer(${index})">
+                        <label for="q${currentQuestion}_opt${index}">${option}</label>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+            updateProgress();
+            updateNavigationButtons();
+        }
+
+        function saveAnswer(optionIndex) {
+            answers[currentQuestion] = optionIndex;
+            updateProgress();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function updateNavigationButtons() {
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            btnPrev.style.display = currentQuestion > 0 ? 'inline-block' : 'none';
+            
+            if (currentQuestion === questions.length - 1) {
+                btnNext.style.display = 'none';
+                btnSubmit.style.display = 'inline-block';
+            } else {
+                btnNext.style.display = 'inline-block';
+                btnSubmit.style.display = 'none';
+            }
+        }
+
+        function updateProgress() {
+            const answeredCount = answers.filter(a => a !== null).length;
+            const percentage = (answeredCount / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = percentage + '%';
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                document.getElementById('timer').textContent = 
+                    `⏱️ Waktu: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            
+            // Calculate Score
+            let correctCount = 0;
+            questions.forEach((question, index) => {
+                if (answers[index] === question.correct) {
+                    correctCount++;
+                }
+            });
+
+            const score = correctCount;
+            const percentage = (score / questions.length) * 100;
+
+            // Determine Level
+            let level, levelDescription, levelDetails;
+            
+            if (percentage >= 90) {
+                level = "Advanced (C1-C2)";
+                levelDescription = "Anda memiliki kemampuan bahasa Inggris yang sangat baik!";
+                levelDetails = [
+                    "Dapat berkomunikasi dengan lancar dalam berbagai situasi",
+                    "Memahami teks kompleks dan nuansa bahasa",
+                    "Siap untuk kursus TOEFL/IELTS preparation",
+                    "Rekomendasi: Advanced Conversation & Business English"
+                ];
+            } else if (percentage >= 75) {
+                level = "Upper Intermediate (B2)";
+                levelDescription = "Kemampuan bahasa Inggris Anda di atas rata-rata.";
+                levelDetails = [
+                    "Dapat berkomunikasi dengan cukup lancar",
+                    "Memahami ide utama dari teks kompleks",
+                    "Perlu peningkatan di grammar dan vocabulary tingkat lanjut",
+                    "Rekomendasi: Intermediate to Advanced Program"
+                ];
+            } else if (percentage >= 60) {
+                level = "Intermediate (B1)";
+                levelDescription = "Anda memiliki dasar yang baik dalam bahasa Inggris.";
+                levelDetails = [
+                    "Dapat memahami percakapan sehari-hari",
+                    "Mampu menulis teks sederhana",
+                    "Perlu peningkatan di grammar dan vocabulary",
+                    "Rekomendasi: General English Intermediate"
+                ];
+            } else if (percentage >= 40) {
+                level = "Pre-Intermediate (A2)";
+                levelDescription = "Anda memiliki pengetahuan dasar bahasa Inggris.";
+                levelDetails = [
+                    "Memahami kalimat dan ekspresi sederhana",
+                    "Dapat berkomunikasi dalam situasi familiar",
+                    "Perlu banyak latihan grammar dan vocabulary",
+                    "Rekomendasi: Basic to Intermediate Program"
+                ];
+            } else {
+                level = "Beginner (A1)";
+                levelDescription = "Anda perlu memulai dari dasar bahasa Inggris.";
+                levelDetails = [
+                    "Pengenalan alphabet dan pronunciation",
+                    "Grammar dan vocabulary dasar",
+                    "Percakapan sederhana sehari-hari",
+                    "Rekomendasi: Basic English Foundation"
+                ];
+            }
+
+            // Display Results
+            document.getElementById('score-display').textContent = `${score}/${questions.length}`;
+            document.getElementById('level-title').textContent = level;
+            document.getElementById('level-description').textContent = levelDescription;
+            
+            const detailsList = document.getElementById('level-details');
+            detailsList.innerHTML = levelDetails.map(detail => `<li>${detail}</li>`).join('');
+
+            // Prepare data for Odoo
+            const resultData = {
+                ...studentData,
+                score: score,
+                totalQuestions: questions.length,
+                percentage: percentage.toFixed(2),
+                level: level,
+                answers: answers,
+                completionTime: 1800 - timeLeft
+            };
+
+            // Send to Odoo CRM
+            sendToOdoo(resultData);
+
+            showSection('section-result');
+        }
+
+        // Odoo Integration Functions
+        async function sendToOdoo(data) {
+            const statusDiv = document.getElementById('odoo-status');
+            
+            // Check if Odoo is configured
+            const odooConfig = getOdooConfig();
+            
+            if (!odooConfig.url || !odooConfig.db || !odooConfig.username || !odooConfig.password) {
+                statusDiv.innerHTML = `
+                    <div class="error-message">
+                        ⚠️ Odoo CRM belum dikonfigurasi. Data tersimpan secara lokal.
+                        <br><small>Hubungi admin untuk mengaktifkan integrasi Odoo.</small>
+                    </div>
+                `;
+                
+                // Save locally as fallback
+                saveLocally(data);
+                return;
+            }
+
+            statusDiv.innerHTML = `
+                <div class="success-message">
+                    📤 Mengirim data ke Odoo CRM... <span class="loading"></span>
+                </div>
+            `;
+
+            try {
+                // Authenticate with Odoo
+                const authResponse = await authenticateOdoo(odooConfig);
+                
+                if (!authResponse.success) {
+                    throw new Error('Authentication failed');
+                }
+
+                // Create contact in Odoo
+                const contactData = {
+                    name: data.name,
+                    email: data.email,
+                    phone: data.phone,
+                    comment: `
+                        Placement Test Results:
+                        - Score: ${data.score}/${data.totalQuestions} (${data.percentage}%)
+                        - Level: ${data.level}
+                        - Age: ${data.age}
+                        - Education: ${data.education}
+                        - Test Date: ${new Date(data.testDate).toLocaleString('id-ID')}
+                        - Completion Time: ${Math.floor(data.completionTime / 60)} minutes ${data.completionTime % 60} seconds
+                    `,
+                    // Custom fields (sesuaikan dengan setup Odoo Anda)
+                    'x_placement_score': data.score,
+                    'x_placement_level': data.level,
+                    'x_placement_percentage': data.percentage,
+                    'x_test_date': data.testDate
+                };
+
+                const createResponse = await createOdooContact(odooConfig, authResponse.uid, contactData);
+                
+                if (createResponse.success) {
+                    statusDiv.innerHTML = `
+                        <div class="success-message">
+                            ✅ Data berhasil dikirim ke Odoo CRM!
+                            <br><small>Contact ID: ${createResponse.contactId}</small>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(createResponse.error);
+                }
+
+            } catch (error) {
+                console.error('Odoo Error:', error);
+                statusDiv.innerHTML = `
+                    <div class="error-message">
+                        ❌ Gagal mengirim ke Odoo: ${error.message}
+                        <br><small>Data disimpan secara lokal.</small>
+                    </div>
+                `;
+                
+                saveLocally(data);
+            }
+        }
+
+        async function authenticateOdoo(config) {
+            try {
+                const response = await fetch(`${config.url}/web/session/authenticate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        params: {
+                            db: config.db,
+                            login: config.username,
+                            password: config.password
+                        }
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.result && result.result.uid) {
+                    return { success: true, uid: result.result.uid, session_id: result.result.session_id };
+                } else {
+                    return { success: false, error: 'Invalid credentials' };
+                }
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        async function createOdooContact(config, uid, contactData) {
+            try {
+                const response = await fetch(`${config.url}/web/dataset/call_kw`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        method: 'call',
+                        params: {
+                            model: 'res.partner',
+                            method: 'create',
+                            args: [contactData],
+                            kwargs: {}
+                        }
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.result) {
+                    return { success: true, contactId: result.result };
+                } else {
+                    return { success: false, error: result.error?.data?.message || 'Unknown error' };
+                }
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        function getOdooConfig() {
+            return {
+                url: localStorage.getItem('odoo_url') || '',
+                db: localStorage.getItem('odoo_db') || '',
+                username: localStorage.getItem('odoo_username') || '',
+                password: localStorage.getItem('odoo_password') || ''
+            };
+        }
+
+        function saveOdooConfig() {
+            localStorage.setItem('odoo_url', document.getElementById('odoo-url').value);
+            localStorage.setItem('odoo_db', document.getElementById('odoo-db').value);
+            localStorage.setItem('odoo_username', document.getElementById('odoo-username').value);
+            localStorage.setItem('odoo_password', document.getElementById('odoo-password').value);
+            
+            alert('✅ Konfigurasi Odoo berhasil disimpan!');
+        }
+
+        function saveLocally(data) {
+            // Save to localStorage as backup
+            let savedResults = JSON.parse(localStorage.getItem('placement_test_results') || '[]');
+            savedResults.push(data);
+            localStorage.setItem('placement_test_results', JSON.stringify(savedResults));
+            
+            console.log('Data saved locally:', data);
+        }
+
+        // Show/Hide Odoo Config (for admin)
+        // Press Ctrl+Shift+O to toggle config panel
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.key === 'O') {
+                const configPanel = document.getElementById('odoo-config');
+                configPanel.style.display = configPanel.style.display === 'none' ? 'block' : 'none';
+                
+                // Load saved config
+                if (configPanel.style.display === 'block') {
+                    const config = getOdooConfig();
+                    document.getElementById('odoo-url').value = config.url;
+                    document.getElementById('odoo-db').value = config.db;
+                    document.getElementById('odoo-username').value = config.username;
+                    document.getElementById('odoo-password').value = config.password;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
